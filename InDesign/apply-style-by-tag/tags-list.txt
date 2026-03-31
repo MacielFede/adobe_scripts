@@ -1,0 +1,107 @@
+╔=============================================================================
+║ Lista de reglas para ApplyStyleByTagList.jsx (InDesign)
+╚=============================================================================
+║ Este archivo define operaciones Buscar/Cambiar en orden: cada línea válida es
+║ una regla separada por tabuladores (modo, búsqueda, reemplazo, opciones y,
+║ opcionalmente, una descripción para lectura humana).
+║
+║ Cómo usarlo: coloca este archivo donde el script lo espera (junto al script,
+║ en FindChangeSupport/tags-list.txt) o elígelo cuando InDesign lo pida. Abre el
+║ documento, ejecuta el script y elige el alcance (documento, historia o
+║ selección) si aplica.
+║
+║ Requisito importante: antes de ejecutar, el documento debe tener ya creados
+║ los grupos de estilos de párrafo (paragraphStyleGroups) y cada estilo de
+║ párrafo referenciado en las reglas; los nombres deben coincidir exactamente
+║ con los que aparecen aquí (p. ej. "General", "H1", "Portadilla", etc.).
+║ Si falta un grupo o un estilo, la regla puede fallar o no aplicar el formato.
+║
+║ Las líneas que no empiezan por "text", "grep" o "glyph" se ignoran (puedes
+║ usar bloques decorativos o secciones vacías entre reglas).
+╚=============================================================================
+
+grep	{findWhat:"  +"}	{changeTo:" "}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}	Find all double spaces and replace with single spaces.
+grep	{findWhat:"\r "}	{changeTo:"\r"}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}	Find all returns followed by a space And replace with single returns.
+grep	{findWhat:" (?=\r)"}	{changeTo:""}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}	Find all returns preceded by a space and remove the space.
+grep	{findWhat:"\t\t+"}	{changeTo:"\t"}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}	Find all double tab characters and replace with single tab characters.
+grep	{findWhat:"\r\t"}	{changeTo:"\r"}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}	Find all returns followed by a tab character and replace with single returns.
+grep	{findWhat:"\t(?=\r)"}	{changeTo:""}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}	Find all returns preceded by a tab character and remove the tab character.
+grep	{findWhat:"\r\r+"}	{changeTo:"\r"}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}	Find all double returns and replace with single returns.
+text	{findWhat:" - "}	{changeTo:"^="}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}	Find all space-dash-space and replace with an en dash.
+text	{findWhat:"--"}	{changeTo:"^_"}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}	Find all dash-dash and replace with an em dash.
+╔═══════════════════════════════════════════════╗
+║   General                                     ║
+╚═══════════════════════════════════════════════╝
+text	{findWhat:"<h>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("General").paragraphStyles.item("H")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<txtpp>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("General").paragraphStyles.item("Txtpp")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<txt>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("General").paragraphStyles.item("Txt")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<h1>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("General").paragraphStyles.item("H1")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<h2>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("General").paragraphStyles.item("H2")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<np>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("General").paragraphStyles.item("NotaPie")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<a>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("General").paragraphStyles.item("Autor")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<na>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("General").paragraphStyles.item("NotaAutor")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<b>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("General").paragraphStyles.item("Bibl")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<h3>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("General").paragraphStyles.item("H3")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<h4>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("General").paragraphStyles.item("H4")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<h5>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("General").paragraphStyles.item("H5")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<e>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("General").paragraphStyles.item("E")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+╔═══════════════════════════════════════════════╗
+║   Portadilla                                  ║
+╚═══════════════════════════════════════════════╝
+text	{findWhat:"<ph>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Portadilla").paragraphStyles.item("PH")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<ph1>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Portadilla").paragraphStyles.item("PH1")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<ptxt>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Portadilla").paragraphStyles.item("PTxt")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+╔═══════════════════════════════════════════════╗
+║   Citas                                       ║
+╚═══════════════════════════════════════════════╝
+text	{findWhat:"<c>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Citas").paragraphStyles.item("C")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<c1>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Citas").paragraphStyles.item("C1")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<c2>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Citas").paragraphStyles.item("C2")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<c3>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Citas").paragraphStyles.item("C3")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+╔═══════════════════════════════════════════════╗
+║   Listas                                      ║
+╚═══════════════════════════════════════════════╝
+text	{findWhat:"<lb1>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Listas").paragraphStyles.item("Lb1")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<lb2>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Listas").paragraphStyles.item("Lb2")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<lb3>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Listas").paragraphStyles.item("Lb3")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<lsb1>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Listas").paragraphStyles.item("Lsb1")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<lsb2>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Listas").paragraphStyles.item("Lsb2")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<la>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Listas").paragraphStyles.item("La")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<lb>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Listas").paragraphStyles.item("Lb")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<lc>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Listas").paragraphStyles.item("Lc")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<lsa>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Listas").paragraphStyles.item("Lsa")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<lsb>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Listas").paragraphStyles.item("Lsb")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+╔═══════════════════════════════════════════════╗
+║   Graficos y Tablas                           ║
+╚═══════════════════════════════════════════════╝
+text	{findWhat:"<gh>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Graficos y Tablas").paragraphStyles.item("GH")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<ge>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Graficos y Tablas").paragraphStyles.item("GEnc")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<gec>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Graficos y Tablas").paragraphStyles.item("GEncCol")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<gef>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Graficos y Tablas").paragraphStyles.item("GEncFila")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<gtxt>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Graficos y Tablas").paragraphStyles.item("GTxt")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<gn>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Graficos y Tablas").paragraphStyles.item("GNotas")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<gnum>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Graficos y Tablas").paragraphStyles.item("GNum")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<gf>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Graficos y Tablas").paragraphStyles.item("GFuente")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+╔═══════════════════════════════════════════════╗
+║   Recuadros                                   ║
+╚═══════════════════════════════════════════════╝
+text	{findWhat:"<rh>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Recuadros").paragraphStyles.item("RH")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<rh1>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Recuadros").paragraphStyles.item("RH1")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<rh2>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Recuadros").paragraphStyles.item("RH2")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<rtxt>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Recuadros").paragraphStyles.item("RTxt")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<rc>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Recuadros").paragraphStyles.item("RC")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<rlb1>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Recuadros").paragraphStyles.item("RLb1")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<rlb2>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Recuadros").paragraphStyles.item("RLb2")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<rlb3>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Recuadros").paragraphStyles.item("RLb3")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<rlsb1>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Recuadros").paragraphStyles.item("RLsb1")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<rlsb2>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Recuadros").paragraphStyles.item("RLsb2")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<rla>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Recuadros").paragraphStyles.item("RLa")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<rlb>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Recuadros").paragraphStyles.item("RLb")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<rlc>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Recuadros").paragraphStyles.item("RLc")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<rlsa>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Recuadros").paragraphStyles.item("RLsa")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+text	{findWhat:"<rlsb>"}	{changeTo:" ", appliedParagraphStyle:app.activeDocument.paragraphStyleGroups.item("Recuadros").paragraphStyles.item("RLsb")}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+╔═══════════════════════════════════════════════╗
+║   REMOVER ESPACIO                             ║
+╚═══════════════════════════════════════════════╝
+grep	{findWhat:"^ "}	{changeTo:""}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
+grep	{findWhat:" ^"}	{changeTo:""}	{includeFootnotes:true, includeMasterPages:true, includeHiddenLayers:true, wholeWord:false}
